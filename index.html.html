@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>随机祝福语</title>
+    <style>
+        body { text-align: center; font-family: 'Microsoft YaHei', sans-serif; padding: 50px; background: #f0f7ff; }
+        .card { background: white; max-width: 500px; margin: auto; padding: 40px; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        h1 { color: #ff8c00; }
+        #greeting { font-size: 28px; font-weight: bold; color: #2c3e50; margin: 30px 0; line-height: 1.4; min-height: 120px; }
+        button { background: #ff8c00; color: white; border: none; padding: 10px 25px; font-size: 18px; border-radius: 50px; cursor: pointer; margin-top: 20px; }
+        button:hover { background: #e07c00; }
+        .footer { margin-top: 30px; font-size: 14px; color: #999; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>🎁 打开你的好运 🎁</h1>
+    <div id="greeting">✨ 加载中... ✨</div>
+    <button onclick="newGreeting()">换一句祝福 ✨</button>
+    <div class="footer">每次扫码随机显示一句祝福</div>
+</div>
+
+<script>
+    // ========== 修改这里的祝福语列表 ==========
+    const greetings = [
+        "愿你今天拥有好心情 🌞",
+        "祝你梦想成真 ⭐",
+        "好运正在悄悄靠近 🍀",
+        "笑口常开，好事自来 😊",
+        "平安喜乐，万事胜意 🕊️",
+        "勇敢向前，未来可期 💪",
+        "时光温柔，岁月芬芳 🌸",
+        "遇见的都是惊喜 🌈"
+    ];
+    // =====================================
+
+    function randomGreeting() {
+        const randomIndex = Math.floor(Math.random() * greetings.length);
+        return greetings[randomIndex];
+    }
+
+    function newGreeting() {
+        document.getElementById("greeting").innerHTML = randomGreeting();
+    }
+
+    // 页面加载时随机显示一句
+    window.onload = function() {
+        newGreeting();
+    };
+</script>
+</body>
+</html>
